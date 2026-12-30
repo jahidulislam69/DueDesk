@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F6F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EEF0F6;
+  --text-primary: #14161F;
+  --text-secondary: #475066;
+  --text-muted: #7B849B;
+  --border-subtle: rgba(20, 22, 31, 0.07);
+  --border-strong: rgba(20, 22, 31, 0.14);
+  --accent: #4F46E5;
+  --accent-2: #7C3AED;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+
+  /* Urgency semantic tokens (always paired with text labels) */
+  --urgent-bg: #FEF2F2;
+  --urgent-text: #BE123C;
+  --urgent-border: #FECDD3;
+  --urgent-dot: #F43F5E;
+
+  --donow-bg: #FFF7ED;
+  --donow-text: #C2410C;
+  --donow-border: #FED7AA;
+  --donow-dot: #F97316;
+
+  --coming-bg: #EEF2FF;
+  --coming-text: #4338CA;
+  --coming-border: #C7D2FE;
+  --coming-dot: #6366F1;
+
+  --later-bg: #F1F5F9;
+  --later-text: #475569;
+  --later-border: #E2E8F0;
+  --later-dot: #94A3B8;
+
+  --success-bg: #ECFDF5;
+  --success-text: #059669;
+  --success-border: #A7F3D0;
+
+  /* Work-type signature colors */
+  --wt-handwritten-bg: #FEF3C7;
+  --wt-handwritten-text: #B45309;
+  --wt-computer-bg: #E0F2FE;
+  --wt-computer-text: #0369A1;
+  --wt-forum-bg: #F3E8FF;
+  --wt-forum-text: #7E22CE;
+  --wt-quiz-bg: #FFE4E6;
+  --wt-quiz-text: #BE123C;
+  --wt-exam-bg: #D1FAE5;
+  --wt-exam-text: #047857;
+  --wt-untyped-bg: #E0E7FF;
+  --wt-untyped-text: #4338CA;
+
+  --header-glow: radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+    radial-gradient(circle at 88% 0%, rgba(249, 115, 22, 0.1), transparent 50%);
+
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-sheet: 0 -10px 40px rgba(15, 17, 21, 0.15);
+  --shadow-fab: 0 10px 26px rgba(79, 70, 229, 0.34), 0 2px 6px rgba(15, 17, 21, 0.08);
+}
+
+.dark {
+  --bg-canvas: #0E1017;
+  --bg-surface: #161924;
+  --bg-elevated: #1C202E;
+  --bg-subtle: #232839;
+  --text-primary: #F4F6FB;
+  --text-secondary: #A9B3C9;
+  --text-muted: #737E99;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent: #818CF8;
+  --accent-2: #A78BFA;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+
+  --urgent-bg: rgba(244, 63, 94, 0.16);
+  --urgent-text: #FDA4AF;
+  --urgent-border: rgba(244, 63, 94, 0.3);
+  --urgent-dot: #FB7185;
+
+  --donow-bg: rgba(249, 115, 22, 0.16);
+  --donow-text: #FDBA74;
+  --donow-border: rgba(249, 115, 22, 0.3);
+  --donow-dot: #FB923C;
+
+  --coming-bg: rgba(99, 102, 241, 0.18);
+  --coming-text: #A5B4FC;
+  --coming-border: rgba(99, 102, 241, 0.32);
+  --coming-dot: #818CF8;
+
+  --later-bg: rgba(148, 163, 184, 0.12);
+  --later-text: #94A3B8;
+  --later-border: rgba(148, 163, 184, 0.22);
+  --later-dot: #64748B;
+
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-text: #6EE7B7;
+  --success-border: rgba(16, 185, 129, 0.3);
+
+  --wt-handwritten-bg: rgba(245, 158, 11, 0.18);
+  --wt-handwritten-text: #FCD34D;
+  --wt-computer-bg: rgba(14, 165, 233, 0.18);
+  --wt-computer-text: #7DD3FC;
+  --wt-forum-bg: rgba(168, 85, 247, 0.18);
+  --wt-forum-text: #D8B4FE;
+  --wt-quiz-bg: rgba(244, 63, 94, 0.18);
+  --wt-quiz-text: #FDA4AF;
+  --wt-exam-bg: rgba(16, 185, 129, 0.18);
+  --wt-exam-text: #6EE7B7;
+  --wt-untyped-bg: rgba(99, 102, 241, 0.2);
+  --wt-untyped-text: #A5B4FC;
+
+  --header-glow: radial-gradient(circle at 12% 0%, rgba(129, 140, 248, 0.18), transparent 55%),
+    radial-gradient(circle at 88% 0%, rgba(251, 146, 60, 0.12), transparent 50%);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.55);
+  --shadow-fab: 0 10px 28px rgba(79, 70, 229, 0.42), 0 0 0 1px rgba(129, 140, 248, 0.3);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Playful, lightweight CSS micro-animations */
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    transform: translate(-50%, 16px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes iconWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 0.9;
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    opacity: 0.9;
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tabPop {
+  0% {
+    transform: scale(0.82) translateY(2px);
+  }
+  60% {
+    transform: scale(1.14) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes badgeBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes confettiDot {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Cute multi-part SVG icon animations (zero JS runtime) */
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(-15deg); }
+  24% { transform: rotate(13deg); }
+  36% { transform: rotate(-9deg); }
+  48% { transform: rotate(6deg); }
+  60% { transform: rotate(0deg); }
+}
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+}
+
+@keyframes twinkleMini {
+  0%, 100% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes penScribble {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  25% { transform: rotate(-8deg) translate(1px, 0); }
+  50% { transform: rotate(6deg) translate(-1px, 0.5px); }
+  75% { transform: rotate(-4deg) translate(0.5px, 0); }
+}
+
+@keyframes timerTick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinSmooth {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.icon-draw-check {
+  stroke-dasharray: 32;
+  animation: drawCheck 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.icon-bell-loop {
+  transform-origin: 12px 3px;
+  animation: bellRing 3.4s ease-in-out infinite;
+}
+
+.icon-bell-hover:hover {
+  transform-origin: 12px 3px;
+  animation: bellRing 0.65s ease-in-out;
+}
+
+.icon-sparkle-main {
+  transform-origin: 12px 12px;
+  animation: twinkleStar 2.6s ease-in-out infinite;
+}
+
+.icon-sparkle-mini {
+  transform-origin: 20px 5px;
+  animation: twinkleMini 1.8s ease-in-out infinite;
+}
+
+.icon-pen-loop {
+  transform-origin: 12px 12px;
+  animation: penScribble 2.8s ease-in-out infinite;
+}
+
+.icon-timer-hand {
+  transform-origin: 12px 14px;
+  animation: timerTick 4s linear infinite;
+}
+
+.icon-trash-lid {
+  transform-origin: 6px 6px;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-trash-lid,
+.group:active .icon-trash-lid,
+.icon-trash:hover .icon-trash-lid {
+  transform: translateY(-2.5px) rotate(-15deg);
+}
+
+.icon-plus-spin {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-plus-spin,
+.icon-plus-spin:hover {
+  transform: rotate(90deg) scale(1.12);
+}
+
+.group:active .icon-plus-spin {
+  transform: rotate(180deg) scale(0.92);
+}
+
+.icon-spin-active {
+  animation: spinSmooth 0.9s linear infinite;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 230ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-icon-wiggle {
+  animation: iconWiggle 2.4s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-check-pop {
+  animation: checkPop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-tab-pop {
+  animation: tabPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-badge-bounce {
+  animation: badgeBounce 2.2s ease-in-out infinite;
+}
+
+.confetti-particle {
+  animation: confettiDot 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-icon-wiggle,
+  .animate-pulse-ring,
+  .animate-badge-bounce {
+    animation: none;
+  }
+}
