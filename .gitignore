@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.apk
+!releases/DueDesk.apk
 .DS_Store
 Thumbs.db
 
