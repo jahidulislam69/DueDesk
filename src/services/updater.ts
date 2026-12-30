@@ -1,6 +1,12 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { APP_VERSION, GITHUB_LATEST_RELEASE_API } from '../config/release';
+import {
+  APP_VERSION,
+  DIRECT_APK_DOWNLOAD_URL,
+  GITHUB_LATEST_RELEASE_API,
+  GITHUB_REPO_URL,
+  LATEST_VERSION_MANIFEST_URL,
+} from '../config/release';
 import { ensureNotificationChannels } from './notifications';
 
 export interface AppUpdateInfo {
@@ -48,36 +54,62 @@ export function shouldAutoCheckUpdate(intervalHours = 6): boolean {
   }
 }
 
+async function fetchJson(url: string): Promise<{ status: number; data: unknown }> {
+  if (Capacitor.isNativePlatform()) {
+    const res = await CapacitorHttp.get({
+      url,
+      headers: { Accept: 'application/json' },
+    });
+    const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+    return { status: res.status, data };
+  }
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const data = res.ok ? await res.json() : null;
+  return { status: res.status, data };
+}
+
 export async function checkForAppUpdate(): Promise<
   { ok: true; info: AppUpdateInfo } | { ok: false; message: string }
 > {
   try {
-    let status = 200;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let data: any = null;
-
-    if (Capacitor.isNativePlatform()) {
-      const res = await CapacitorHttp.get({
-        url: GITHUB_LATEST_RELEASE_API,
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      status = res.status;
-      data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-    } else {
-      const res = await fetch(GITHUB_LATEST_RELEASE_API, {
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      status = res.status;
-      if (res.ok) data = await res.json();
-    }
-
     try {
       localStorage.setItem(LAST_CHECK_KEY, String(Date.now()));
     } catch {
-      // ignore storage quota errors
+      // ignore
     }
 
-    if (status === 404) {
+    // 1. Primary: Rate-limit-free version.json attached directly to the latest GitHub Release
+    try {
+      const manifestRes = await fetchJson(LATEST_VERSION_MANIFEST_URL);
+      if (manifestRes.status >= 200 && manifestRes.status < 300 && manifestRes.data) {
+        const m = manifestRes.data as {
+          version?: string;
+          notes?: string;
+          downloadUrl?: string;
+          releaseUrl?: string;
+        };
+        if (m.version) {
+          const latestVersion = String(m.version).replace(/^v/i, '');
+          return {
+            ok: true,
+            info: {
+              updateAvailable: isNewerVersion(latestVersion, APP_VERSION),
+              currentVersion: APP_VERSION,
+              latestVersion,
+              releaseNotes: String(m.notes || 'Bug fixes and improvements.').trim(),
+              downloadUrl: m.downloadUrl || DIRECT_APK_DOWNLOAD_URL,
+              releaseUrl: m.releaseUrl || `${GITHUB_REPO_URL}/releases/latest`,
+            },
+          };
+        }
+      }
+    } catch {
+      // Fall through to GitHub Releases API
+    }
+
+    // 2. Fallback: GitHub Releases API
+    const apiRes = await fetchJson(GITHUB_LATEST_RELEASE_API);
+    if (apiRes.status === 404) {
       return {
         ok: true,
         info: {
@@ -85,14 +117,16 @@ export async function checkForAppUpdate(): Promise<
           currentVersion: APP_VERSION,
           latestVersion: APP_VERSION,
           releaseNotes: '',
-          downloadUrl: '',
-          releaseUrl: '',
+          downloadUrl: DIRECT_APK_DOWNLOAD_URL,
+          releaseUrl: `${GITHUB_REPO_URL}/releases`,
         },
       };
     }
 
-    if (status < 200 || status >= 300 || !data?.tag_name) {
-      return { ok: false, message: 'Could not check GitHub Releases right now.' };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const data = apiRes.data as any;
+    if (apiRes.status < 200 || apiRes.status >= 300 || !data?.tag_name) {
+      return { ok: false, message: 'Could not check for updates right now.' };
     }
 
     const latestVersion = String(data.tag_name).replace(/^v/i, '');
@@ -101,8 +135,8 @@ export async function checkForAppUpdate(): Promise<
       String(a.name ?? '').toLowerCase().endsWith('.apk')
     );
 
-    const releaseUrl = String(data.html_url || '');
-    const downloadUrl = String(apkAsset?.browser_download_url || releaseUrl);
+    const releaseUrl = String(data.html_url || `${GITHUB_REPO_URL}/releases/latest`);
+    const downloadUrl = String(apkAsset?.browser_download_url || DIRECT_APK_DOWNLOAD_URL);
 
     return {
       ok: true,
